@@ -1,0 +1,154 @@
+/* ============================= */
+/*           IMPORTS             */
+/* ============================= */
+
+@import "tailwindcss";
+
+/* ============================= */
+/*        TAILWIND THEME         */
+/* ============================= */
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-info: hsl(var(--info));
+
+   --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+}
+
+/* ============================= */
+/*           BASE LAYER          */
+/* ============================= */
+
+@layer base {
+  :root {
+    /* 🌈 LIGHT THEME (Colorful Modern Palette) */
+
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --primary: 262 83% 58%;           /* Purple */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 199 89% 48%;         /* Blue */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 142 71% 45%;            /* Green */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 72% 51%;         /* Red */
+    --success: 142 71% 45%;           /* Emerald */
+    --warning: 38 92% 50%;            /* Orange */
+    --info: 199 89% 48%;              /* Cyan */
+
+   
+  
+  --popover: 0 0% 100%;
+--popover-foreground: 222 47% 11%;
+}
+
+  .dark {
+    /* 🌙 DARK THEME (Vibrant Neon Contrast) */
+
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --primary: 271 91% 65%;           /* Bright Purple */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 199 89% 55%;         /* Bright Cyan */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 142 76% 55%;            /* Neon Green */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 62% 45%;
+    --success: 142 76% 55%;
+    --warning: 38 92% 55%;
+    --info: 199 89% 55%;
+
+ 
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* ============================= */
+/*           UTILITIES           */
+/* ============================= */
+
+@layer utilities {
+  .card-shadow {
+    box-shadow:
+      0 4px 10px -2px hsl(var(--primary) / 0.08),
+      0 2px 6px -2px hsl(var(--primary) / 0.05);
+  }
+
+  .card-shadow-hover:hover {
+    box-shadow:
+      0 10px 25px -5px hsl(var(--primary) / 0.15),
+      0 4px 10px -4px hsl(var(--primary) / 0.1);
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(10px);
+ 
+  }
+
+  .gradient-primary {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--secondary))
+    );
+  }
+}
